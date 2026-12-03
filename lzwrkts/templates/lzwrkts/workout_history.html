@@ -41,9 +41,9 @@
         {% cycle 'bg-main-white' 'bg-light-main' as card_bg silent %}
         <div class="row">
             <div class="card" style="transform: rotate(0);">
+                <a href="{% url 'lzwrkts:wrktdetail' user_username exercise.workout_id.pk %}" class="stretched-link"></a>
                 <div class="card-body {{ card_bg }}">
                     <div class="row">
-                        <a href="{% url 'lzwrkts:wrktdetail' user_username %}" class="stretched-link"></a>
                         <div class="col text-capitalize"><span class="fw-semibold">{{ exercise.workout_id }}</span> | <span class="fst-italic">{{ exercise.exercise_id.primary_muscle.exercise_group }}</span>
                         </div>
                     </div>
@@ -60,6 +60,6 @@
             </div>
         </div>
     {% endifchanged %}
-</div>
 {% endfor %}
+</div>
 {% include "lzwrkts/footer.html" %}

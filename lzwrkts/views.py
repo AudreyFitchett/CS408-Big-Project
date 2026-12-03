@@ -11,6 +11,7 @@ import datetime
 from django.forms import formset_factory
 from .forms import ExerciseForm
 from itertools import pairwise
+from django.contrib import messages
 
 def grab_user_hist(user_history, exercises):
     user_ex = []
@@ -285,7 +286,9 @@ def detail(request, user_username, exercise_pk):
         context = {'exercise': exercise,
                 'curr_ex': curr_ex,
                 'og_ex': og_ex,
-                'user_ex': all_ex}
+                'user_ex': all_ex,
+                'user_username': user_username,
+                }
     
         # Return as plain text so the browser preserves the formatting
         return render(request, "lzwrkts/detail.html", context)
@@ -362,23 +365,49 @@ def signup(request):
         return render(request, "lzwrkts/index.html", {"form": new_user})
     
 
-def workout_detail(request, user_username):
+def workout_detail(request, user_username, workout_pk):
     user = get_object_or_404(User, pk=user_username)
-    # exercise = get_object_or_404(Exercise, pk=exercise_pk)
+    #workout = get_object_or_404(Exercise, pk=workout_pk)
 
     if(user.active_session == True):
-        # Get the 'msg' parameter from the URL, default to 'Moo!'
-        message = request.GET.get('msg', 'WORK IN PROGRESS.')
-        
-        # Generate the cowsay ASCII art
-        cow_art = html.escape(cowsay.get_output_string('cow', message))
-        context = {'cow_art': cow_art}
-        
-        # Return as plain text so the browser preserves the formatting
+        user_workout = get_object_or_404(UserWorkouts, pk=workout_pk)
+        wrkt_ex = UserExercises.objects.filter(workout_id = user_workout)
+        first = wrkt_ex.first()
+        context = {'workout': user_workout,
+                   'exercises': wrkt_ex,
+                   'first': first,
+                    'user_username': user_username,
+                    }
         return render(request, "lzwrkts/workout_detail.html", context)
     else:
         return render(request, "lzwrkts/index.html")
 
+def delete_workout(request, user_username, workout_pk):
+    user = get_object_or_404(User, pk=user_username)
+    if(user.active_session == True):
+        user_workout = get_object_or_404(UserWorkouts, pk=workout_pk)
+        user_workout.delete()
+
+        messages.success(request, "Your workout has been deleted!")
+
+        return HttpResponseRedirect(reverse("lzwrkts:home", args=(user_username,)))
+    else:
+        return render(request, "lzwrkts/index.html")
+
+# def temp(requset, user_username):
+#     user = get_object_or_404(User, pk=user_username)
+#     if(user.active_session == True):
+#         # Get the 'msg' parameter from the URL, default to 'Moo!'
+#         message = request.GET.get('msg', 'WORK IN PROGRESS.')
+        
+#         # Generate the cowsay ASCII art
+#         cow_art = html.escape(cowsay.get_output_string('cow', message))
+#         context = {'cow_art': cow_art}
+        
+#         # Return as plain text so the browser preserves the formatting
+#         return render(request, "lzwrkts/workout_detail.html", context)
+#     else:
+#         return render(request, "lzwrkts/index.html")
 
 
 def health_check(request):

@@ -16,5 +16,6 @@ urlpatterns = [
     path("<str:user_username>/suggested_workout/", views.suggested_workout, name="suggestedwrkt"),
     path("<str:user_username>/finish_workout/", views.save_workout, name="finishedwrkt"),
     path("<str:user_username>/<int:exercise_pk>/detail/", views.detail, name="detail"),
-    path("<str:user_username>/detail/", views.workout_detail, name="wrktdetail"),
+    path("<str:user_username>/detail/<int:workout_pk>/", views.workout_detail, name="wrktdetail"),
+    path("<str:user_username>/delete/<int:workout_pk>/", views.delete_workout, name="delete"),
 ]
