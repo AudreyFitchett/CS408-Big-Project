@@ -225,8 +225,8 @@ def search_exercises(request, user_username):
 def workout_history(request, user_username):
     user = get_object_or_404(User, pk=user_username)
     if(user.active_session == True):
-        w_list = UserExercises.objects.filter(workout_id__user_id = user).order_by('workout_id__date_completed')
-        u_wrkt = UserExercises.objects.filter(workout_id__user_id = user).order_by('workout_id__date_completed')
+        w_list = UserExercises.objects.filter(workout_id__user_id = user).order_by('-workout_id__date_completed')
+        u_wrkt = UserExercises.objects.filter(workout_id__user_id = user).order_by('-workout_id__date_completed')
         context = {"ex_list": w_list,
                         "u_list": u_wrkt,
                         'user_username': user_username,

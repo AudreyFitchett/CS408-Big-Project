@@ -12,16 +12,17 @@
   
   <body class="bg-main-white d-flex flex-column min-vh-100">
     <header>
-      <nav class="navbar navbar-expand-sm navbar-dark bg-main">
-        <div class="ps-2">
-          {%if user_username %}
-            <a class="navbar-brand" href="{% url 'lzwrkts:home' user_username%}">LazyGirl Workouts</a>
-          {% else %}
-          <a class="navbar-brand" href="{% url 'lzwrkts:index' %}">LazyGirl Workouts</a>
-          {% endif %}
-        </div>
-        <div class="container-fluid justify-content-end" >
-          <ul class="navbar-nav ">
+      <nav class="navbar navbar-expand navbar-dark bg-main">
+          <div class="container-fluid">
+          <div>
+            {%if user_username %}
+              <a class="navbar-brand" href="{% url 'lzwrkts:home' user_username%}" style="font-weight: bold;">LazyGirl Workouts</a>
+            {% else %}
+            <a class="navbar-brand" href="{% url 'lzwrkts:index' %}">LazyGirl Workouts</a>
+            {% endif %}
+          </div>
+          
+          <ul class="navbar-nav flex-row gap-3">
             <li class="nav-item">
               {%if user_username %}
               <a class="nav-link" href="{% url 'lzwrkts:home' user_username%}">Home</a>
@@ -37,6 +38,7 @@
               {% endif %}
             </li>
           </ul>
+          
         </div>
       </nav>
     </header>
