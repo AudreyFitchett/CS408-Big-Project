@@ -1,4 +1,5 @@
-# CS408-Big-Project
+# LazyGirl Workouts
+
 
 ## Running it
 python3 -m pip install django

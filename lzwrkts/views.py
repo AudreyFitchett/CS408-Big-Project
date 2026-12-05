@@ -21,7 +21,6 @@ def grab_user_hist(user_history, exercises):
         new_ex = UserExercises(exercise_id = exercise)
         time_range = timezone.now() - datetime.timedelta(days=7)
         if(ex_history.exists()):
-            #temp = ex_history.filter(workout_id__date_completed__gte=timezone.now() - datetime.timedelta(days=7))
             if(ex_history.exists()):
                 ex_history = ex_history.order_by('workout_id__date_completed')
                 last_wrkt = ex_history[0]
@@ -42,7 +41,7 @@ def grab_user_hist(user_history, exercises):
                     new_ex.reps = last_wrkt.reps
                     new_ex.sets = last_wrkt.sets
                 new_ex.liked = last_wrkt.liked
-            #give it a default 
+        #give it a default 
         else:
             new_ex.weight = 10
             new_ex.reps = 10
@@ -52,7 +51,6 @@ def grab_user_hist(user_history, exercises):
         
 
 def index(request): 
-    # Return as plain text so the browser preserves the formatting
     return render(request, "lzwrkts/index.html")
 
 def home(request, user_username):
@@ -65,21 +63,10 @@ def home(request, user_username):
 def new_workout(request, user_username):
     user = get_object_or_404(User, pk=user_username)
     if(user.active_session == True):
-
-        # Get the 'msg' parameter from the URL, default to 'Moo!'
-        message = request.GET.get('msg', 'WORK IN PROGRESS.')
-
-        e = Exercise.objects.get(name='3/4 Sit-Up')
-        #test_image2 = Exercise.objects.get(name='3/4 Sit-Up').image2_path
-        
-        # Generate the cowsay ASCII art
-        cow_art = html.escape(cowsay.get_output_string('cow', message))
-        context = {'cow_art': cow_art,
-                   'e': e,
+        context = {
                    'user_username': user_username,
                    }
         
-        # Return as plain text so the browser preserves the formatting
         return render(request, "lzwrkts/new_workout.html", context)
     else:
         return HttpResponseRedirect(reverse("lzwrkts:index"))
@@ -148,9 +135,6 @@ def save_workout(request, user_username):
             formset = ExerciseFormSet(request.POST)
             if formset.is_valid():
                 for form in formset:
-                    #submitted_pk = str(form.cleaned_data.get('exercise_pk'))
-                    # if submitted_pk in future_exercises:
-                    # session_ex = future_exercises[submitted_pk]
                     new = UserExercises.objects.create(
                         workout_id = finished_workout,
                         exercise_id=Exercise.objects.get(pk=form.cleaned_data.get('exercise_pk')),

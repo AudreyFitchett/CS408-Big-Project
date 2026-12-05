@@ -7,7 +7,6 @@ from django.utils import timezone
 import datetime
 from django.db.models import Q
 
-# Create your tests here.
 pytestmark = pytest.mark.django_db
 
 @pytest.fixture
@@ -15,7 +14,6 @@ def dummy_user_data():
     # Database calls are safe inside a fixture because it runs after the test DB is set up
     user = User.objects.create(username="temp", password="1234")
     
-    # Note: Assuming 'date_completed' based on your other models
     wrkt = UserWorkouts.objects.create(user_id=user, date_completed=timezone.now() - datetime.timedelta(days=3))
     
     UserExercises.objects.create(workout_id=wrkt, exercise_id=Exercise.objects.all()[3], weight=3, reps=3, sets=3)
@@ -23,8 +21,6 @@ def dummy_user_data():
 
     return {"user": user, "wrkt": wrkt}
 
-#just wanna make sure everything is loaded in properly
-#these should really never change
 class TestDBInit:
     def test_muscles_exists(self):
         assert Muscles.objects.exists() and Muscles.objects.count() == 17
@@ -124,17 +120,17 @@ class TestDBInteraction:
         numsets = 4
         bonus = "yes"
         workout = list()
+
         #filter out by group
+        #things that people can feasible have at home only - stretch goal to add equipment selection
+        #body only not included because we're going for lazy, and calisthenics are high rep and therefore not lazy - at least for now
+        #for now, we're going to hardcode it at beginner. Later, I can add levels to the form
         type = Exercise.objects.filter(
-            #things that people can feasible have at home only
             Q(equipment = "barbell") | Q(equipment = "dumbbell") | Q(equipment = "kettlebells"),
             level = "beginner",
             primary_muscle__in=Muscles.objects.filter(exercise_group = group),
             )
-        #for now, we're going to hardcode it at beginner. Later, I can add level to the form
-        #barbell, dumbbell, kettlebells
-        #filter out by equipment
-        #filter out by category? 
+       
         choice = [2, 17, 8, type.count() - 1]
         abs = 0
         
@@ -198,7 +194,6 @@ class TestDBInteraction:
     
     def grab_legs(self):
         type = Exercise.objects.filter(
-            #things that people can feasible have at home only
             Q(equipment = "barbell") | Q(equipment = "dumbbell") | Q(equipment = "kettlebells"),
             level = "beginner",
             primary_muscle__in=Muscles.objects.filter(exercise_group = 'legs'),

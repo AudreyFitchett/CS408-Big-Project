@@ -1,13 +1,13 @@
 {% include "lzwrkts/header.html" %} 
 {% load static %}
-<h1 class="display-1 fw-bold px-2">Your Workout</h1>
-<h2 class="text-secondary display-5 px-2">Here are your curated exercises.</h2>
+<h1 class="display-1 fw-bold text-center pt-2">Your Workout</h1>
+<h2 class="text-secondary display-5 text-center border-bottom">Here are your curated exercises.</h2>
 
-<div class="container-fluid px-5 my-5">
+<div class="container-fluid px-5 my-4">
     <form action="{% url 'lzwrkts:finishedwrkt' user_username %}" method="post">
         {% csrf_token %}
         {{ formset.management_form }}
-        <div class="row">
+        <div class="row text-center">
             <div class="col">
             </div>
             <div class="col">
@@ -33,20 +33,20 @@
                 <div class="col">
                     <h5>{{ exercise.name }}</h5>
                 </div>
-                <div class="col">
+                <div class="col text-center">
                     {{ form.exercise_pk }}
                     {{ form.sets }}
                 </div>
-                <div class="col">
+                <div class="col text-center">
                     {{ form.weight }}
                 </div>
-                <div class="col">
+                <div class="col text-center">
                     {{ form.reps }}
                 </div>
-                <div class="col">
+                <div class="col text-center">
                     <button type="button" class="btn btn-dark bg-dark-main" data-bs-toggle="collapse" data-bs-target="#secrets{{ forloop.counter }}">Click Me!</button>
                 </div>
-                <div class="col">
+                <div class="col text-center">
                     {{ form.liked }}
                 </div>
             </div>
@@ -67,7 +67,7 @@
             </div>
         </div>
         {% endfor %}
-            <div class="row">
+            <div class="row pt-2">
                 <div class="col">
                     <button type="submit" class="btn btn-dark bg-accent-only">I'm Done (and exhausted)</button>
                 </div>
