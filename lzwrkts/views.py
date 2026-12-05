@@ -42,6 +42,11 @@ def grab_user_hist(user_history, exercises):
                     new_ex.reps = last_wrkt.reps
                     new_ex.sets = last_wrkt.sets
                 new_ex.liked = last_wrkt.liked
+            #give it a default 
+        else:
+            new_ex.weight = 10
+            new_ex.reps = 10
+            new_ex.sets = 3
         user_ex.append(new_ex)
     return user_ex
         
@@ -55,7 +60,7 @@ def home(request, user_username):
     if(user.active_session == True):
         return render(request, "lzwrkts/home.html", {"user_username":user_username})
     else:
-        return render(request, "lzwrkts/index.html")
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
 
 def new_workout(request, user_username):
     user = get_object_or_404(User, pk=user_username)
@@ -77,7 +82,7 @@ def new_workout(request, user_username):
         # Return as plain text so the browser preserves the formatting
         return render(request, "lzwrkts/new_workout.html", context)
     else:
-        return render(request, "lzwrkts/index.html")
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
 
 def suggested_workout(request, user_username):
     user = get_object_or_404(User, pk=user_username)
@@ -126,7 +131,7 @@ def suggested_workout(request, user_username):
                    }
         return render(request, "lzwrkts/suggested_workout.html", context)
     else:
-        return render(request, "lzwrkts/index.html")
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
 
 def save_workout(request, user_username):
     user = get_object_or_404(User, pk=user_username)
@@ -231,7 +236,7 @@ def search_exercises(request, user_username):
 
         return render(request, "lzwrkts/search_page.html", context)
     else:
-        return render(request, "lzwrkts/index.html")
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
 
 def workout_history(request, user_username):
     user = get_object_or_404(User, pk=user_username)
@@ -267,7 +272,7 @@ def workout_history(request, user_username):
 
         return render(request, "lzwrkts/workout_history.html", context)
     else:
-        return render(request, "lzwrkts/index.html")
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
 
 
 def detail(request, user_username, exercise_pk):
@@ -293,7 +298,7 @@ def detail(request, user_username, exercise_pk):
         # Return as plain text so the browser preserves the formatting
         return render(request, "lzwrkts/detail.html", context)
     else:
-        return render(request, "lzwrkts/index.html")
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
 
 
 def login(request):
@@ -380,7 +385,7 @@ def workout_detail(request, user_username, workout_pk):
                     }
         return render(request, "lzwrkts/workout_detail.html", context)
     else:
-        return render(request, "lzwrkts/index.html")
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
 
 def delete_workout(request, user_username, workout_pk):
     user = get_object_or_404(User, pk=user_username)
@@ -388,11 +393,21 @@ def delete_workout(request, user_username, workout_pk):
         user_workout = get_object_or_404(UserWorkouts, pk=workout_pk)
         user_workout.delete()
 
-        messages.success(request, "Your workout has been deleted!")
+        messages.success(request, "Sucess! Your workout has been deleted!")
 
         return HttpResponseRedirect(reverse("lzwrkts:home", args=(user_username,)))
     else:
-        return render(request, "lzwrkts/index.html")
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
+
+def logout(request, user_username):
+    user = get_object_or_404(User, pk=user_username)
+    if(user.active_session == True):
+        user.active_session = False
+        user.save()
+        messages.success(request, "You have been successfully logged out. Have a nice day!")
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
+    else:
+        return HttpResponseRedirect(reverse("lzwrkts:index"))
 
 # def temp(requset, user_username):
 #     user = get_object_or_404(User, pk=user_username)

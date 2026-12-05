@@ -18,4 +18,5 @@ urlpatterns = [
     path("<str:user_username>/<int:exercise_pk>/detail/", views.detail, name="detail"),
     path("<str:user_username>/detail/<int:workout_pk>/", views.workout_detail, name="wrktdetail"),
     path("<str:user_username>/delete/<int:workout_pk>/", views.delete_workout, name="delete"),
+    path("<str:user_username>/logout/", views.logout, name="logout"),
 ]

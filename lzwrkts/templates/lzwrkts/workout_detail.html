@@ -1,5 +1,6 @@
 {% include "lzwrkts/header.html" %} 
 <div class="container-fluid px-5 d-flex flex-column justify-content-center" style="min-height: 60vh;">
+    <div class="row"><p></p></div>
     <div class="row align-items-center justify-content-between text-center">
         <h1 class="display-1 fw-bold">Workout {{workout}}</h1>
     </div>
@@ -8,43 +9,49 @@
         <div class="card-body bg-light-main">
             <div class="row align-items-center justify-content-between px-5">
                 <div class="col">
-                    <span>Group: {{first.exercise_id.primary_muscle.exercise_group}}</span>
+                    <span style="font-style: italic;">Group: {{first.exercise_id.primary_muscle.exercise_group}}</span>
                 </div> 
                 <div class="row border-bottom"></div>
-                <div class="row justify-content-start">
+                <div class="row justify-content-start row-spacious pt-2">
                     <div class="col">
-                        <h5>Exercise</h5>
+                        <h3>Exercise</h3>
                     </div>
-                    <div class="col">
-                        <h5>Sets</h5>
+                    <div class="col text-center">
+                        <h3>Sets</h3>
                     </div>
-                    <div class="col">
-                        <h5>Weights</h5>
+                    <div class="col text-center">
+                        <h3>Weights</h3>
                     </div>
-                    <div class="col">
-                        <h5>Reps</h5>
+                    <div class="col text-center">
+                        <h3>Reps</h3>
                     </div>
-                    <div class = "col">
-                        <h5>Liked</h5>
+                    <div class = "col text-center">
+                        <h3>Liked</h3>
                     </div>
                 </div>
                     {%for ex in exercises%}
-                    <div class="row">
-                        <div class="col">
-                            <p><a href="{% url 'lzwrkts:detail' user_username ex.exercise_id.pk%}"> {{ ex.exercise_id.name }}</a>
+                    <div class="row row-spacious align-items-center" style="min-height: 11vh;">
+                        <div class="col fs-4">
+                            <a href="{% url 'lzwrkts:detail' user_username ex.exercise_id.pk%}"> {{ ex.exercise_id.name }}</a>
                                 {% if ex.exercise_id.primary_muscle.exercise_group == "abdominals" %}
                                     (bonus abs)
                                 {% endif %}
-                            </p>
                         </div>
-                        <div class="col"> {{ ex.sets }}</div>
-                        <div class="col"> {{ ex.weight }}</div>
-                        <div class="col"> {{ ex.reps }}</div>
-                        <div class="col"> {{ ex.liked }}</div>
+                        <div class="col fs-4 align-middle text-center"> {{ ex.sets }}</div>
+                        <div class="col fs-4 align-middle text-center"> {{ ex.weight }}</div>
+                        <div class="col fs-4 align-middle text-center"> {{ ex.reps }}</div>
+                        <div class="col fs-4 align-middle text-center"> 
+                            {% if ex.liked %}
+                                &#x2764
+                            {% else %}
+                                &#x1F44E
+                            {% endif %}
+                        </div>
                     </div>
                     {% endfor %}
-                    <div class="row px-2">
-                        <button class="btn btn-dark bg-accent-only fw-bold" data-bs-toggle="modal" data-bs-target="#confirmModal">Delete Workout</button>
+                    <div class="row"><p></p></div>
+                    <div class="row px-4">
+                        <button class="btn btn-dark bg-accent-only fw-bold fs-4 text-center" data-bs-toggle="modal" data-bs-target="#confirmModal">Delete Workout</button>
                     </div>
                 </div>
             </div>
@@ -68,4 +75,5 @@
       </div>
     </div>
 </div>
+<div class="row"><p></p></div>
 {% include "lzwrkts/footer.html" %}

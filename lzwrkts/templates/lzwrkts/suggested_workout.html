@@ -1,7 +1,7 @@
 {% include "lzwrkts/header.html" %} 
 {% load static %}
-<h1 class="display-1 fw-bold">Your Workout</h1>
-<h2 class="text-secondary display-5">Here are your curated exercises.</h2>
+<h1 class="display-1 fw-bold px-2">Your Workout</h1>
+<h2 class="text-secondary display-5 px-2">Here are your curated exercises.</h2>
 
 <div class="container-fluid px-5 my-5">
     <form action="{% url 'lzwrkts:finishedwrkt' user_username %}" method="post">

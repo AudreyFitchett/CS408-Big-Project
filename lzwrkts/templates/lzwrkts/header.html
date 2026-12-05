@@ -10,7 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   </head>
   
-  <body class="bg-main-white">
+  <body class="bg-main-white d-flex flex-column min-vh-100">
     <header>
       <nav class="navbar navbar-expand-sm navbar-dark bg-main">
         <div class="ps-2">
@@ -30,7 +30,11 @@
               {% endif %}
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="/lzwrkts">Logout</a>
+              {%if user_username %}
+              <a class="nav-link" href="{% url 'lzwrkts:logout' user_username%}">Logout</a>
+              {% else %}
+              <a class="nav-link" href="{% url 'lzwrkts:index' %}">Logout</a>
+              {% endif %}
             </li>
           </ul>
         </div>
