@@ -1,5 +1,5 @@
 {% include "lzwrkts/header.html" %} 
-<div class="container-fluid px-5 my-4">
+<div class="container-fluid px-5 my-4" role="main">
   <div class="row align-items-center justify-content-between">
 
     <div class="col-md-6 mb-4 mb-md-0">
@@ -7,63 +7,63 @@
       <h2 class="text-secondary display-5">Answer these questions and we'll get a new workout created just for you! (That's a lie. It's randomized, but like your input does matter.)</h2>
     </div>
     
-    <div class="col-md-5 ps-5">
+    <div class="col-md-5">
       <form action="{% url 'lzwrkts:wrktgen' user_username %}" method="post">
         {% csrf_token %}
-        <div class="d-flex flex-column justify-content-evenly my-5">
-          <fieldset>
+        <div>
+          <fieldset class="d-flex flex-column justify-content-evenly">
               <div class="row mb-4">
                 <legend class="py-2">What would you like to exercise today?</legend>
                 <div class="col">
                   <input type="radio" class="btn-check" name="group" id="pull" autocomplete="off" value="pull">
-                  <label class="btn btn-dark bg-dark-main btn-lg" for="pull"> Pull </label>
+                  <label class="btn btn-dark bg-dark-main btn-square-md" for="pull"> Pull </label>
                 </div>
                 <div class="col">
                   <input type="radio" class="btn-check" name="group" id="push" autocomplete="off" value="push">
-                  <label class="btn btn-dark bg-dark-main btn-lg" for="push">Push</label>
+                  <label class="btn btn-dark bg-dark-main btn-square-md" for="push">Push</label>
                 </div>
                 <div class="col">
                   <input type="radio" class="btn-check" name="group" id="legs" autocomplete="off" value="legs">
-                  <label class="btn btn-dark bg-dark-main btn-lg" for="legs">Legs</label>
+                  <label class="btn btn-dark bg-dark-main btn-square-md" for="legs">Legs</label>
                 </div>
               </div>
           </fieldset>
-          <fieldset>
+          <fieldset class="d-flex flex-column justify-content-evenly">
               <div class="row mb-4">
                 <legend class="py-2">How many different exercises would you like to do?</legend>
                 <div class="col">
                   <input type="radio" class="btn-check" name="numsets" id="numsets_3" autocomplete="off" value="3">
-                  <label class="btn btn-dark bg-dark-main btn-lg" for="numsets_3"> 3 </label>
+                  <label class="btn btn-dark bg-dark-main btn-square-md" for="numsets_3"> 3 </label>
                 </div>
                 <div class="col">
                   <input type="radio" class="btn-check" name="numsets" id="numsets_4" autocomplete="off" value="4">
-                  <label class="btn btn-dark bg-dark-main btn-lg" for="numsets_4">4</label>
+                  <label class="btn btn-dark bg-dark-main btn-square-md" for="numsets_4">4</label>
                 </div>
                 <div class="col">
                   <input type="radio" class="btn-check" name="numsets" id="numsets_5" autocomplete="off" value="5">
-                  <label class="btn btn-dark bg-dark-main btn-lg" for="numsets_5">5</label>
+                  <label class="btn btn-dark bg-dark-main btn-square-md" for="numsets_5">5</label>
                 </div>
               </div>
           </fieldset>
-          <fieldset>
+          <fieldset class="d-flex flex-column justify-content-evenly">
               <div class="row mb-4">
                 <legend class="py-2">Would you like to do a bonus round of abs?</legend>
                 <div class="col">
                   <input type="radio" class="btn-check" name="bonus" id="yes" value="yes" autocomplete="off">
-                  <label class="btn btn-dark bg-dark-main btn-lg" for="yes"> Yes </label>
+                  <label class="btn btn-dark bg-dark-main btn-square-md" for="yes"> Yes </label>
                 </div>
                 <div class="col">
                   <input type="radio" class="btn-check" name="bonus" id="no" value="no" autocomplete="off">
-                  <label class="btn btn-dark bg-dark-main btn-lg" for="no">No</label>
+                  <label class="btn btn-dark bg-dark-main btn-square-md" for="no">No</label>
                 </div>
                 <div class="col">
                   <input type="radio" class="btn-check" name="bonus" id="surprise_me" value="surprise_me" autocomplete="off">
-                  <label class="btn btn-dark bg-dark-main btn-lg" for="surprise_me">Surprise Me</label>
+                  <label class="btn btn-dark bg-dark-main btn-square-md" for="surprise_me">Surprise Me</label>
                 </div>
               </div>
           </fieldset>
           <div class="row pt-2 border-top align-items-center">
-            <div class="col-sm-8"><button type="submit" class="btn btn-dark bg-accent-only btn-md">Submit</button></div>
+            <div class="col-sm-8"><button type="submit" class="btn accent-button bg-accent-only btn-md">Submit</button></div>
           </div>
         </div>
         

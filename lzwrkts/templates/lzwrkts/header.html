@@ -11,14 +11,14 @@
   </head>
   
   <body class="bg-main-white d-flex flex-column min-vh-100">
-    <header>
-      <nav class="navbar navbar-expand navbar-dark bg-main">
+    <header role="banner">
+      <nav class="navbar navbar-expand bg-main" role="navigation">
           <div class="container-fluid">
           <div>
             {%if user_username %}
-              <a class="navbar-brand" href="{% url 'lzwrkts:home' user_username%}" style="font-weight: bold;">LazyGirl Workouts</a>
+              <a class="navbar-brand accessible-font-main" href="{% url 'lzwrkts:home' user_username%}" style="font-weight: bold;">LazyGirl Workouts</a>
             {% else %}
-            <a class="navbar-brand" href="{% url 'lzwrkts:index' %}">LazyGirl Workouts</a>
+            <a class="navbar-brand accessible-font-main" href="{% url 'lzwrkts:index' %}" style="font-weight: bold;">LazyGirl Workouts</a>
             {% endif %}
           </div>
           

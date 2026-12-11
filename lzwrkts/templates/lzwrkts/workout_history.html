@@ -1,47 +1,55 @@
 {% include "lzwrkts/header.html" %}
 
-<div>
+<div role="main">
     <div>
     <form action="{% url 'lzwrkts:history' user_username %}" method="post">
         {% csrf_token %}
-        <div class="row">
-            <div class="col">
-                <label for="start_date" class="form-label small text-muted">Start Date</label>
-                <input type="date" class="form-control" id="start_date" name="start_date">
+        <div class="card" style="transform: rotate(0);">
+        <div class="card-body bg-main-white">
+        <div class="row spacious">
+            <div class="col-md-11">
+                <div class="row">
+                    <div class="col-md align-middle">
+                        <label for="start_date" class="form-label small text-muted">Start Date</label>
+                        <input type="date" class="form-control" id="start_date" name="start_date">
+                    </div>
+                    <div class="col-md align-middle">
+                        <label for="end_date" class="form-label small text-muted">End Date</label>
+                        <input type="date" class="form-control" id="end_date" name="end_date">
+                    </div> 
+                </div>
+                <div class="row mt-3">
+                    <div class="col align-items-center"><label for="filter">Filter:</label></div>
+                    <span class="form-check col">
+                        <input class="form-check-input" type="checkbox" id="pull-check" name="filter" value="pull">
+                        <label class="form-check-label" for="pull-check">Pull</label>
+                    </span>
+                    <span class="form-check col">
+                        <input class="form-check-input" type="checkbox" id="push-check" name="filter" value="push">
+                        <label class="form-check-label" for="push-check">Push</label>
+                    </span>
+                    <span class="form-check col">
+                        <input class="form-check-input" type="checkbox" id="legs-check" name="filter" value="legs">
+                        <label class="form-check-label" for="legs-check">Legs</label>
+                    </span>
+                    <span class="form-check col">
+                        <input class="form-check-input" type="checkbox" id="liked-check" name="filter" value="liked">
+                        <label class="form-check-label" for="liked-check">Liked</label>
+                    </span>
+                </div>
             </div>
-            <div class="col">
-                <label for="end_date" class="form-label small text-muted">End Date</label>
-                <input type="date" class="form-control" id="end_date" name="end_date">
-            </div>
-            <div class = "col-1 pt-4"><button type="submit" class="btn btn-dark bg-accent-only">Apply Filters</button></div>
+            <div class = "col-md-1 pt-3 align-middle"><button type="submit" class="btn accent-button">Apply Filters</button></div>
         </div>
-        <div class="row">
-            <div class="col"><label for="filter">Filter:</label></div>
-            <span class="form-check col">
-                <input class="form-check-input" type="checkbox" id="check1" name="filter" value="pull">
-                <label class="form-check-label">Pull</label>
-            </span>
-            <span class="form-check col">
-                <input class="form-check-input" type="checkbox" id="check2" name="filter" value="push">
-                <label class="form-check-label">Push</label>
-            </span>
-            <span class="form-check col">
-                <input class="form-check-input" type="checkbox" id="check3" name="filter" value="legs">
-                <label class="form-check-label">Legs</label>
-            </span>
-            <span class="form-check col">
-                <input class="form-check-input" type="checkbox" id="check4" name="filter" value="liked">
-                <label class="form-check-label">Liked</label>
-            </span>
         </div>
-        </form>
+        </div>
+    </form>
     </div>
     {% for exercise in ex_list %}
     {% ifchanged exercise.workout_id %}
         {% cycle 'bg-main-white' 'bg-light-main' as card_bg silent %}
         <div class="row">
             <div class="card" style="transform: rotate(0);">
-                <a href="{% url 'lzwrkts:wrktdetail' user_username exercise.workout_id.pk %}" class="stretched-link"></a>
+                <a href="{% url 'lzwrkts:wrktdetail' user_username exercise.workout_id.pk %}" class="stretched-link" aria-label="{{ exercise.workout_id }} | {{ exercise.exercise_id.primary_muscle.exercise_group }}"></a>
                 <div class="card-body {{ card_bg }}">
                     <div class="row">
                         <div class="col text-capitalize"><span class="fw-semibold">{{ exercise.workout_id }}</span> | <span class="fst-italic">{{ exercise.exercise_id.primary_muscle.exercise_group }}</span>

@@ -51,12 +51,15 @@ def grab_user_hist(user_history, exercises):
         
 
 def index(request): 
-    return render(request, "lzwrkts/index.html")
+    context = {
+        "title": "Login page - LazyGirl Workouts",
+    }
+    return render(request, "lzwrkts/index.html", context)
 
 def home(request, user_username):
     user = get_object_or_404(User, pk=user_username)
     if(user.active_session == True):
-        return render(request, "lzwrkts/home.html", {"user_username":user_username})
+        return render(request, "lzwrkts/home.html", {"user_username":user_username, "title": "Home - LazyGirl Workouts",})
     else:
         return HttpResponseRedirect(reverse("lzwrkts:index"))
 
@@ -65,6 +68,7 @@ def new_workout(request, user_username):
     if(user.active_session == True):
         context = {
                    'user_username': user_username,
+                   "title": "New Workout - LazyGirl Workouts",
                    }
         
         return render(request, "lzwrkts/new_workout.html", context)
@@ -115,6 +119,7 @@ def suggested_workout(request, user_username):
                    'formset': formset,
                    'exercises': exercises,
                    'exercise_forms': exercise_forms,
+                   "title": "Generated Workout - LazyGirl Workouts",
                    }
         return render(request, "lzwrkts/suggested_workout.html", context)
     else:
@@ -149,7 +154,8 @@ def save_workout(request, user_username):
                    'user_username': user_username,
                    'formset': formset,
                    'exercises': finished_exercises,
-                   'names': names
+                   'names': names,
+                   "title": "Finished Workout - LazyGirl Workouts",
                    }
                 return render(request, "lzwrkts/finish_workout.html", context)           
             else:
@@ -170,9 +176,9 @@ def workout_generator(request, user_username):
                 return HttpResponseRedirect(reverse("lzwrkts:suggestedwrkt", args=(user.username,)))
             else:
                 #idk what else to do here
-                return render(request, "lzwrkts/new_workout.html", {"user_username": user_username})
+                return HttpResponseRedirect(request, "lzwrkts/new_workout.html", {"user_username": user_username})
     else:
-        return render(request, "lzwrkts/new_workout.html", {"user_username": user_username})
+        return HttpResponseRedirect(request, "lzwrkts/new_workout.html", {"user_username": user_username})
 
 def search_exercises(request, user_username):
     user = get_object_or_404(User, pk=user_username)
@@ -193,9 +199,10 @@ def search_exercises(request, user_username):
                 seen_exercises.add(item.exercise_id_id)
 
         context = {"ex_list": ex_list,
-                        "u_list": u_ex,
-                        'user_username': user_username,
-                        }
+                    "u_list": u_ex,
+                    'user_username': user_username,
+                    "title":  "Search - Exercises - LazyGirl Workouts",
+                    }
         if request.method == "POST":
             form = SearchForm(request.POST)
             if form.is_valid():
@@ -214,6 +221,7 @@ def search_exercises(request, user_username):
                 context = {"ex_list": ex_list,
                             "u_list": u_ex,
                             'user_username': user_username,
+                            "title":  "Search - Exercises - LazyGirl Workouts",
                             }
             #else:
                 #TODO: update with a 'we didn't find anything' message
@@ -230,6 +238,7 @@ def workout_history(request, user_username):
         context = {"ex_list": w_list,
                         "u_list": u_wrkt,
                         'user_username': user_username,
+                        "title": "Workout History - LazyGirl Workouts",
                         }
         if request.method == "POST":
             form = SearchForm(request.POST)
@@ -248,9 +257,10 @@ def workout_history(request, user_username):
                         else:
                             w_list= w_list.filter(exercise_id__primary_muscle__in=Muscles.objects.filter(exercise_group=w)).exclude(exercise_id__primary_muscle__name='abdominals')
                 context = {"ex_list": w_list,
-                            "u_list": u_wrkt,
-                            'user_username': user_username,
-                            }
+                        "u_list": u_wrkt,
+                        'user_username': user_username,
+                        "title": "Workout History - LazyGirl Workouts",
+                        }
             #else:
                 #TODO: update with a 'we didn't find anything' message
 
@@ -277,6 +287,7 @@ def detail(request, user_username, exercise_pk):
                 'og_ex': og_ex,
                 'user_ex': all_ex,
                 'user_username': user_username,
+                "title":  exercise.name + "- LazyGirl Workouts",
                 }
     
         # Return as plain text so the browser preserves the formatting
@@ -304,6 +315,7 @@ def login(request):
                         {
                             "form": form,
                             "error_message": "Incorrect Username/Password. Please try again",
+                            "title": "Login page - LazyGirl Workouts",
                         },
                     )
             except User.DoesNotExist: 
@@ -313,6 +325,7 @@ def login(request):
                     {
                         "form": form,
                         "error_message": "Incorrect Username/Password. Please try again",
+                        "title": "Login page - LazyGirl Workouts",
                     },
                 )
         else:
@@ -322,6 +335,7 @@ def login(request):
                     {
                         "form": form,
                         "error_message": "Incorrect Username/Password. Please try again",
+                        "title": "Login page - LazyGirl Workouts",
                     },
                 )
     else:
@@ -338,6 +352,7 @@ def signup(request):
                     "lzwrkts/index.html",
                     {
                         "error_message": "Success! Please log in",
+                        "title": "Login page - LazyGirl Workouts",
                     },
                 )
         else:
@@ -347,6 +362,7 @@ def signup(request):
                     {
                         "new_user": new_user,
                         "error_message": new_user.errors,
+                        "title": "Login page - LazyGirl Workouts",
                     },
                 )
     else:
@@ -366,6 +382,7 @@ def workout_detail(request, user_username, workout_pk):
                    'exercises': wrkt_ex,
                    'first': first,
                     'user_username': user_username,
+                    "title": f"{user_workout} - LazyGirl Workouts",
                     }
         return render(request, "lzwrkts/workout_detail.html", context)
     else:

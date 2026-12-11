@@ -1,80 +1,89 @@
 {% include "lzwrkts/header.html" %} 
 {% load static %}
-<h1 class="display-1 fw-bold text-center pt-2">Your Workout</h1>
-<h2 class="text-secondary display-5 text-center border-bottom">Here are your curated exercises.</h2>
+<div role="main">
+<h1 class="display-1 fw-bold text-center pt-2 px-2">Your Workout</h1>
+<h2 class="text-secondary display-5 text-center border-bottom pb-2 px-2">Here are your curated exercises.</h2>
 
-<div class="container-fluid px-5 my-4">
-    <form action="{% url 'lzwrkts:finishedwrkt' user_username %}" method="post">
+<div>
+    <form action="{% url 'lzwrkts:finishedwrkt' user_username %}" method="post" class="container-fluid px-3 px-md-5 my-4">
         {% csrf_token %}
         {{ formset.management_form }}
-        <div class="row text-center">
-            <div class="col">
-            </div>
-            <div class="col">
-                <h4>Sets</h4>
-            </div>
-            <div class="col">
-                <h4>Weights</h4>
-            </div>
-            <div class="col">
-                <h4>Reps</h4>
-            </div>
-            <div class="col">
-                <h4>Instructions</h4>
-            </div>
-            <div class="col">
-                <h4>Liked</h4>
-            </div>
-        </div>
         <div class="d-flex flex-column justify-content-between" style="min-height: 35vh;">
-        {%for exercise, form in exercise_forms%}
-        <div>
-            <div class="row align-items-center justify-content-between">
-                <div class="col">
-                    <h5>{{ exercise.name }}</h5>
-                </div>
-                <div class="col text-center">
-                    {{ form.exercise_pk }}
-                    {{ form.sets }}
-                </div>
-                <div class="col text-center">
-                    {{ form.weight }}
-                </div>
-                <div class="col text-center">
-                    {{ form.reps }}
-                </div>
-                <div class="col text-center">
-                    <button type="button" class="btn btn-dark bg-dark-main" data-bs-toggle="collapse" data-bs-target="#secrets{{ forloop.counter }}">Click Me!</button>
-                </div>
-                <div class="col text-center">
-                    {{ form.liked }}
+            
+            <div class="row text-center d-none d-md-flex mb-2">
+                <div class="col-md-3"></div>
+                <div class="col-md-2"><h4>Sets</h4></div>
+                <div class="col-md-2"><h4>Weights</h4></div>
+                <div class="col-md-2"><h4>Reps</h4></div>
+                <div class="col-md-1"><h4>Liked</h4></div>
+                <div class="col-md-2"><h4>Instructions</h4></div>
+            </div>
+
+            {% for exercise, form in exercise_forms %}
+            <div class="card mb-3 border-md-0 bg-transparent">
+                <div class="card-body p-3 p-md-2 bg-main-white rounded shadow-sm">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md-3">
+                            <h5 class="mb-0 fw-bold text-capitalize">{{ exercise.name }}</h5>
+                        </div>
+
+                        <div class="col-4 col-md-2 text-center">
+                            {{ form.exercise_pk }}
+                            <span class="form-label small text-muted d-block d-md-none mb-1 text-capitalize">{{ form.sets.label_tag }}</span>
+                            {{ form.sets }}
+                        </div>
+
+                        <div class="col-4 col-md-2 text-center">
+                            <span class="form-label small text-muted d-block d-md-none mb-1 text-capitalize">{{ form.weight.label_tag }}</span>
+                            {{ form.weight }}
+                        </div>
+
+                        <div class="col-4 col-md-2 text-center">
+                            <span class="form-label small text-muted d-block d-md-none mb-1 text-capitalize">{{ form.reps.label_tag }}</span>
+                            {{ form.reps }}
+                        </div>
+
+                        <div class="col-4 col-md-1 text-center mt-2 mt-md-0">
+                            <span class="form-label small text-muted d-block d-md-none mb-1 text-capitalize">{{ form.liked.label_tag }}</span>
+                            {{ form.liked }}
+                        </div>
+
+                        <div class="col-8 col-md-2 text-start text-md-center mt-2 mt-md-0">
+                            <button type="button" class="btn btn-dark bg-dark-main w-100 w-md-auto" data-bs-toggle="collapse" data-bs-target="#secrets{{ forloop.counter }}">
+                                Instructions
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div id="secrets{{ forloop.counter }}" class="collapse">
+                            <div class="pt-3 pb-2">
+                                <p class="mb-0">{{ exercise.instructions }}</p>
+                            </div>
+                            <div class="row g-2 pb-2">
+                                <div class="col-12 col-sm-6">
+                                    <img src="{% static exercise.image1_path %}" class="img-fluid rounded" alt="{{ exercise.name }}">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <img src="{% static exercise.image2_path %}" class="img-fluid rounded" alt="{{ exercise.name }}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="row">
-                <div id="secrets{{ forloop.counter }}" class="collapse">
-                    <div class="row py-3">
-                        <span>{{ exercise.instructions }}</span>
-                    </div>
-                    <div class="row pb-4">
-                        <div class="col">
-                            <img src="{% static exercise.image1_path %}" class="img-fluid rounded" alt="{{ exercise.name }}">
-                        </div>
-                        <div class = "col">
-                            <img src="{% static exercise.image2_path %}" class="img-fluid rounded" alt="{{ exercise.name }}">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {% endfor %}
+            {% endfor %}
+
             <div class="row pt-2">
-                <div class="col">
-                    <button type="submit" class="btn btn-dark bg-accent-only">I'm Done (and exhausted)</button>
+                <div class="col-12 col-md-auto text-center">
+                    <button type="submit" class="btn accent-button w-100 w-md-auto py-2 px-4 fw-semibold">
+                        I'm Done (and exhausted)
+                    </button>
                 </div>
             </div>
         </div>
     </form>
 </div>
-
+</div>
 
 {% include "lzwrkts/footer.html" %}

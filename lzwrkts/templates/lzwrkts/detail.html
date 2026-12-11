@@ -1,72 +1,73 @@
 {% include "lzwrkts/header.html" %} 
-<div class="container-fluid px-5 d-flex flex-column justify-content-center" style="min-height: 80vh;">
-  <div class="row align-items-center justify-content-between">
-
-    <div class="col-md-6 mb-4 mb-md-0 text-center">
-      <h1 class="display-1 fw-bold">{{exercise}}</h1>
+<div class="container-fluid px-5 d-flex flex-column justify-content-center" style="min-height: 80vh;" role="main">
+    <div class="row align-items-center justify-content-between">
+      <h1 class="display-1 fw-bold text-center">{{exercise}}</h1>
     </div>
     
-    <div class="col-md-5 ps-5 align-items-center">
-        <div class="row border-bottom">
+    <div class="card mt-3" style="transform: rotate(0);">
+        <div class="card-header" data-bs-toggle="collapse" data-bs-target="#details">
             <h4>Details</h4>
         </div>
-        <div class="row text-capitalize">
-            <span><strong>Group:</strong> {{exercise.primary_muscle.exercise_group}}</span>
-        </div>
-        {% if curr_ex is not None %}
-        <div class="row">
-            <span><strong>Liked: </strong>
-                {% if curr_ex.liked == True %}
-                    Yes &#x2764
-                {% elif curr_ex.liked == False %}
-                    No &macr;&#92;_(&#12484;)_/&macr;
-                {% else %}
-                    &macr;&#92;_(&#12484;)_/&macr;
-                {% endif %}
-            </span>
-        </div>
-        <div class="row">
-            <span><strong>Date:</strong> {{ curr_ex.workout_id.date_completed }}</span>
-        </div>
-        {% endif %}
-        <div class="row" data-bs-toggle="collapse" data-bs-target="#instructions">
-            <span><strong>Instructions:</strong></span>
-        </div>
-        <div class="row" id="instructions" class="collapse"><span>{{exercise.instructions}}</span></div>
-        <div class="row"><p></p></div>
-        <div class="row border-bottom"><h4>Progress</h4></div>
-        <div class="row justify-content-start">
-            <div class="col">
-                <h5>Date</h5>
+        <div class="card-body bg-main-white collapse show" id="details">
+            <div class="row text-capitalize">
+                <span><strong>Group:</strong> {{exercise.primary_muscle.exercise_group}}</span>
             </div>
-            <div class="col">
-                <h5>Sets</h5>
-            </div>
-            <div class="col">
-                <h5>Weights</h5>
-            </div>
-            <div class="col">
-                <h5>Reps</h5>
-            </div>
-        </div>
-            {% if user_ex.count > 0 %}
-                {%for ex in user_ex%}
-                <div class="row">
-                    <div class="col">
-                        <p>{{ ex.workout_id }}</p>
-                    </div>
-                    <div class="col"> {{ ex.sets }}</div>
-                    <div class="col"> {{ ex.weight }}</div>
-                    <div class="col"> {{ ex.reps }}</div>
-                </div>
-                {% endfor %}
-            {% else %}
+            {% if curr_ex is not None %}
             <div class="row">
-                <p>You haven't done this workout yet!</p>
+                <span><strong>Liked: </strong>
+                    {% if curr_ex.liked == True %}
+                        Yes &#x2764
+                    {% elif curr_ex.liked == False %}
+                        No &macr;&#92;_(&#12484;)_/&macr;
+                    {% else %}
+                        &macr;&#92;_(&#12484;)_/&macr;
+                    {% endif %}
+                </span>
+            </div>
+            <div class="row">
+                <span><strong>Date:</strong> {{ curr_ex.workout_id.date_completed }}</span>
             </div>
             {% endif %}
+            <div class="row">
+                <span><strong>Instructions:</strong></span>
+            </div>
+            <div class="row"><span>{{exercise.instructions}}</span></div>
         </div>
-    </div> 
+    </div>
+    <div class="card mt-3" style="transform: rotate(0);">
+        <div class="card-header" data-bs-toggle="collapse" data-bs-target="#progress">
+            <h4>Progress</h4>
+        </div>
+        <div class="card-body bg-main-white collapse show" id="progress">
+            {% if user_ex.count > 0 %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Sets</th>
+                            <th scope="col">Weights</th>
+                            <th scope="col">Reps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {%for ex in user_ex%}
+                            <tr>
+                                <th scope="row"><a href="{% url 'lzwrkts:wrktdetail' user_username ex.workout_id.pk%}">{{ ex.workout_id }}</a></th>
+                                <td>{{ ex.sets }}</td>
+                                <td>{{ ex.weight }}</td>
+                                <td>{{ ex.reps }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="row">
+                    <p>You haven't done this workout yet!</p> 
+                </div>
+            {% endif %}
+        </div>
+    </div>
+     
   </div>
 </div>
 

@@ -12,9 +12,9 @@ class WorkoutForm(forms.Form):
 
 class ExerciseForm(forms.Form):
     exercise_pk = forms.IntegerField(widget=forms.HiddenInput())
-    weight = forms.DecimalField(label="weight", max_digits=4, decimal_places=1, required=False)
-    reps = forms.IntegerField(label="reps", required=False)
-    sets = forms.IntegerField(label="sets", required=False)
+    weight = forms.DecimalField(label="weight", max_digits=4, decimal_places=1, required=False, widget=forms.NumberInput(attrs={'class': 'form-control text-center border border-dark fs-5'}))
+    reps = forms.IntegerField(label="reps", required=False, widget=forms.NumberInput(attrs={'class': 'form-control text-center border border-dark fs-5'}))
+    sets = forms.IntegerField(label="sets", required=False, widget=forms.NumberInput(attrs={'class': 'form-control text-center border border-dark fs-5'}))
     liked = forms.BooleanField(label="liked", required=False)
 
 class SearchForm(forms.Form):
