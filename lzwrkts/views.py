@@ -160,6 +160,16 @@ def save_workout(request, user_username):
                 return render(request, "lzwrkts/finish_workout.html", context)           
             else:
                 return HttpResponseRedirect(reverse("lzwrkts:suggestedwrkt", args=(user.username,)))
+        else:
+            # Temporary GET fallback so Lighthouse can reload and audit this page
+            last_workout = UserWorkouts.objects.filter(user_id=user).order_by('-date_completed', '-pk').first()
+            finished_exercises = UserExercises.objects.filter(workout_id=last_workout) if last_workout else []
+            context = {
+                'user_username': user_username,
+                'exercises': finished_exercises,
+                'title': "Finished Workout - LazyGirl Workouts",
+            }
+            return render(request, "lzwrkts/finish_workout.html", context)
     return HttpResponseRedirect(reverse("lzwrkts:suggestedwrkt", args=(user.username,)))
 
 def workout_generator(request, user_username):
