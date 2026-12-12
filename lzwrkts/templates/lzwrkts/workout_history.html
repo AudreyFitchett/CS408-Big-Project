@@ -1,6 +1,6 @@
 {% include "lzwrkts/header.html" %}
 
-<div role="main">
+
     <div class="sticky-top sticky-md-top z-3">
     <form action="{% url 'lzwrkts:history' user_username %}" method="post" class="mb-0">
         {% csrf_token %}
@@ -44,11 +44,13 @@
         </div>
     </form>
     </div>
+<div class="pb-4">
     {% for exercise in ex_list %}
     {% ifchanged exercise.workout_id %}
-        {% cycle 'bg-main-white' 'bg-light-main' as card_bg silent %}
-        <div class="row">
-            <div class="card" style="transform: rotate(0);">
+        {% cycle 'bg-light-main' 'bg-main-white' as card_bg silent %}
+        <div class="row g-0">
+            <div class="col-12">
+                <div class="card {{ card_bg }}" style="transform: rotate(0);">
                 <a href="{% url 'lzwrkts:wrktdetail' user_username exercise.workout_id.pk %}" class="stretched-link" aria-label="{{ exercise.workout_id }} | {{ exercise.exercise_id.primary_muscle.exercise_group }}"></a>
                 <div class="card-body {{ card_bg }}">
                     <div class="row">

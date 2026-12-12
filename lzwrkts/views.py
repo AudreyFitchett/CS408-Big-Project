@@ -90,6 +90,9 @@ def suggested_workout(request, user_username):
             user_ex = []
             for exercise in exercises:
                 new_ex = UserExercises(exercise_id = exercise)
+                new_ex.weight = 10
+                new_ex.reps = 10
+                new_ex.sets = 3
                 user_ex.append(new_ex)
         future_exercises = {}
         for exercise in user_ex:
@@ -347,11 +350,11 @@ def signup(request):
         new_user = LoginForm(request.POST)
         if new_user.is_valid(): 
             new_user.save()
+            messages.success(request, "Success! Please log in")
             return render(
                     request,
                     "lzwrkts/index.html",
                     {
-                        "error_message": "Success! Please log in",
                         "title": "Login page - LazyGirl Workouts",
                     },
                 )
