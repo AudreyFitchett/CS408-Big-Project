@@ -111,7 +111,26 @@ class TestDBUploading():
         user_exercise.sets = 1
         user_exercise.save()
 
-        assert UserExercises.objects.filter(workout_id = workout, exercise_id = exercise, weight = index, reps = index, sets=index).exists() is False
+        assert (
+        UserExercises.objects.filter(
+            workout_id=workout,
+            exercise_id=exercise,
+            weight=index,
+            reps=index,
+            sets=index,
+        ).exists()
+        is False
+        )
+        assert (
+            UserExercises.objects.filter(
+                workout_id=workout,
+                exercise_id=exercise,
+                weight=index,
+                reps=index,
+                sets=1,
+            ).exists()
+            is True
+        )
 
 class TestDBInteraction:
     

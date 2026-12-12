@@ -211,23 +211,31 @@ def search_exercises(request, user_username):
             if form.is_valid():
                 search = form.cleaned_data["search_term"]
                 ex_filter = form.cleaned_data["filter"]
-                if search != '':
+                if search:
                     ex_list = ex_list.filter(
-                        Q(primary_muscle__in=Muscles.objects.filter(exercise_group__contains=search)) | Q(name__contains=search)
+                        Q(primary_muscle__exercise_group__icontains=search) |
+                        Q(name__icontains=search)
                     )
-                if ex_filter != '':
-                    for e in ex_filter:
-                        if e == 'liked':
-                            ex_list = ex_list.filter(userexercises__isnull=False).filter(userexercises__liked=True)
-                        else:
-                            ex_list= ex_list.filter(primary_muscle__in=Muscles.objects.filter(exercise_group=e))
-                context = {"ex_list": ex_list,
-                            "u_list": u_ex,
-                            'user_username': user_username,
-                            "title":  "Search - Exercises - LazyGirl Workouts",
-                            }
-            #else:
-                #TODO: update with a 'we didn't find anything' message
+
+            if ex_filter:
+                muscle_filters = [f for f in ex_filter if f != "liked"]
+                if muscle_filters:
+                    ex_list = ex_list.filter(
+                        primary_muscle__exercise_group__in=muscle_filters
+                    )
+                if "liked" in ex_filter:
+                    liked_ids = UserExercises.objects.filter(
+                        workout_id__user_id=user,
+                        liked=True
+                    ).values_list("exercise_id", flat=True)
+                    ex_list = ex_list.filter(pk__in=liked_ids)
+
+            ex_list = ex_list.distinct()
+            context = {"ex_list": ex_list,
+                        "u_list": u_ex,
+                        'user_username': user_username,
+                        "title":  "Search - Exercises - LazyGirl Workouts",
+                        }
 
         return render(request, "lzwrkts/search_page.html", context)
     else:
@@ -246,26 +254,28 @@ def workout_history(request, user_username):
         if request.method == "POST":
             form = SearchForm(request.POST)
             if form.is_valid():
-                start = form.cleaned_data["start_date"]
-                end = form.cleaned_data["end_date"]
-                w_filter = form.cleaned_data["filter"]
+                start = form.cleaned_data.get("start_date")
+                end = form.cleaned_data.get("end_date")
+                w_filter = form.cleaned_data.get("filter") or []
+
                 if start is not None:
                     w_list = w_list.filter(workout_id__date_completed__gte=start)
                 if end is not None:
                     w_list = w_list.filter(workout_id__date_completed__lte=end)
-                if w_filter != '':
-                    for w in w_filter:
-                        if w == 'liked':
-                            w_list = w_list.filter(liked=True)
-                        else:
-                            w_list= w_list.filter(exercise_id__primary_muscle__in=Muscles.objects.filter(exercise_group=w)).exclude(exercise_id__primary_muscle__name='abdominals')
+
+                if w_filter:
+                    muscle_filters = [f for f in w_filter if f != "liked"]
+                    if muscle_filters:
+                        w_list = w_list.filter(
+                            exercise_id__primary_muscle__exercise_group__in=muscle_filters
+                        ).exclude(exercise_id__primary_muscle__name="abdominals")
+                    if "liked" in w_filter:
+                        w_list = w_list.filter(liked=True)
                 context = {"ex_list": w_list,
                         "u_list": u_wrkt,
                         'user_username': user_username,
                         "title": "Workout History - LazyGirl Workouts",
                         }
-            #else:
-                #TODO: update with a 'we didn't find anything' message
 
         return render(request, "lzwrkts/workout_history.html", context)
     else:
