@@ -17,6 +17,10 @@
     color: #171717;
 }
 
+.accessible-font-links {
+    color: #4C2C69;
+}
+
 .bg-accent-only {
     background-color: #F7A072;
     border-color: #F7A072;
@@ -63,5 +67,8 @@
     .btn-square-lg {
         width: 220px;
         height: 220px;
+    }
+    .border-md-end {
+        border-right: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
     }
 }

@@ -1,65 +1,79 @@
 {% include "lzwrkts/header.html" %} 
-<div class="container-fluid px-5 d-flex flex-column justify-content-center" style="min-height: 60vh;">
-    <div class="row"><p></p></div>
-    <div class="row align-items-center justify-content-between text-center">
-        <h1 class="display-1 fw-bold">Workout {{workout}}</h1>
+<div class="container-fluid px-3 px-md-5 my-3 d-flex flex-column justify-content-center flex-grow-1" style="min-height: 60vh;">
+    
+    <div class="row text-center mb-3">
+        <div class="col">
+            <h1 class="display-1 fw-bold">Workout {{workout}}</h1>
+        </div>
     </div>
-    <div class="row"><p></p></div>
-    <div class="card" style="transform: rotate(0);">
-        <div class="card-body bg-light-main">
-            <div class="row align-items-center justify-content-between px-5">
-                <div class="col">
-                    <span style="font-style: italic;">Group: {{first.exercise_id.primary_muscle.exercise_group}}</span>
-                </div> 
-                <div class="row border-bottom"></div>
-                <div class="row justify-content-start row-spacious pt-2">
-                    <div class="col">
-                        <h3>Exercise</h3>
-                    </div>
-                    <div class="col text-center">
-                        <h3>Sets</h3>
-                    </div>
-                    <div class="col text-center">
-                        <h3>Weights</h3>
-                    </div>
-                    <div class="col text-center">
-                        <h3>Reps</h3>
-                    </div>
-                    <div class = "col text-center">
-                        <h3>Liked</h3>
-                    </div>
+
+    <div class="card shadow-sm" style="transform: rotate(0);">
+        <div class="card-body bg-light-main p-3 p-md-4">
+            <div class="mb-2 pb-2 border-bottom">
+                <span class="fst-italic text-capitalize">Group: {{ first.exercise_id.primary_muscle.exercise_group }}</span>
+            </div>
+               
+            <div class="row d-none d-md-flex row-spacious pt-2 pb-2 border-bottom">
+                <div class="col-md-4">
+                    <h3 class="mb-0">Exercise</h3>
                 </div>
-                    {%for ex in exercises%}
-                    <div class="row row-spacious align-items-center" style="min-height: 11vh;">
-                        <div class="col fs-4">
-                            <a href="{% url 'lzwrkts:detail' user_username ex.exercise_id.pk%}"> {{ ex.exercise_id.name }}</a>
-                                {% if ex.exercise_id.primary_muscle.exercise_group == "abdominals" %}
-                                    (bonus abs)
-                                {% endif %}
-                        </div>
-                        <div class="col fs-4 align-middle text-center"> {{ ex.sets }}</div>
-                        <div class="col fs-4 align-middle text-center"> {{ ex.weight }}</div>
-                        <div class="col fs-4 align-middle text-center"> {{ ex.reps }}</div>
-                        <div class="col fs-4 align-middle text-center"> 
-                            {% if ex.liked %}
-                                &#x2764
-                            {% else %}
-                                &#x1F44E
-                            {% endif %}
-                        </div>
-                    </div>
-                    {% endfor %}
-                    <div class="row"><p></p></div>
-                    <div class="row px-4">
-                        <button class="btn btn-dark bg-accent-only fw-bold fs-4 text-center" data-bs-toggle="modal" data-bs-target="#confirmModal">Delete Workout</button>
-                    </div>
+                <div class="col-md-2 text-center">
+                    <h3 class="mb-0">Sets</h3>
                 </div>
+                <div class="col-md-2 text-center">
+                    <h3 class="mb-0">Weights</h3>
+                </div>
+                <div class="col-md-2 text-center">
+                    <h3 class="mb-0">Reps</h3>
+                </div>
+                <div class="col-md-2 text-center">
+                    <h3 class="mb-0">Liked</h3>
+                </div>
+            </div>
+
+            {%for ex in exercises%}
+            <div class="row align-items-center py-3 border-bottom">
+                <div class="col-12 col-md-4 mb-2 mb-md-0 fs-4 border-md-end border-secondary">
+                    <a href="{% url 'lzwrkts:detail' user_username ex.exercise_id.pk%}" class="accessible-font-links fw-semibold"> {{ ex.exercise_id.name }}</a>
+                        {% if ex.exercise_id.primary_muscle.exercise_group == "abdominals" %}
+                            (bonus abs)
+                        {% endif %}
+                </div>
+
+                <div class="col-3 col-md-2 fs-4 text-center border-md-end border-secondary">
+                    <span class="small text-muted d-block d-md-none fs-6">Sets:</span>
+                    {{ ex.sets }}
+                </div>
+
+                <div class="col-3 col-md-2 fs-4 text-center border-md-end border-secondary">
+                    <span class="small text-muted d-block d-md-none fs-6">Weight:</span> 
+                    {{ ex.weight }}
+                </div>
+                <div class="col-3 col-md-2 fs-4 text-center border-md-end border-secondary"> 
+                    <span class="small text-muted d-block d-md-none fs-6">Reps:</span>
+                    {{ ex.reps }}
+                </div>
+                <div class="col-3 col-md-2 fs-4 text-center border-md-end border-secondary">
+                    <span class="small text-muted d-block d-md-none fs-6">Liked</span>
+                    {% if ex.liked %}
+                        &#x2764
+                    {% else %}
+                        &#x1F44E
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            <div class="row">
+                <p></p>
+            </div>
+            <div class="row px-4">
+                <button class="btn accent-button accessible-font-main fw-bold fs-4 text-center" data-bs-toggle="modal" data-bs-target="#confirmModal">Delete Workout</button>
             </div>
         </div>
     </div>
 </div>
 <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
             <h5 class="modal-title" id="confirmLabel">Please Confirm</h5>
@@ -70,10 +84,9 @@
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Wait no, take me back</button>
-            <a href="{% url 'lzwrkts:delete' user_username first.workout_id.pk %}"><button type="button" class="btn btn-primary">Absolutely, delete!</button></a>
+            <a href="{% url 'lzwrkts:delete' user_username first.workout_id.pk %}" class="btn btn-dark bg-dark-main">Absolutely, delete!</a>
         </div>
       </div>
     </div>
 </div>
-<div class="row"><p></p></div>
 {% include "lzwrkts/footer.html" %}

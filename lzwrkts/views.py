@@ -160,16 +160,6 @@ def save_workout(request, user_username):
                 return render(request, "lzwrkts/finish_workout.html", context)           
             else:
                 return HttpResponseRedirect(reverse("lzwrkts:suggestedwrkt", args=(user.username,)))
-        else:
-            # Temporary GET fallback so Lighthouse can reload and audit this page
-            last_workout = UserWorkouts.objects.filter(user_id=user).order_by('-date_completed', '-pk').first()
-            finished_exercises = UserExercises.objects.filter(workout_id=last_workout) if last_workout else []
-            context = {
-                'user_username': user_username,
-                'exercises': finished_exercises,
-                'title': "Finished Workout - LazyGirl Workouts",
-            }
-            return render(request, "lzwrkts/finish_workout.html", context)
     return HttpResponseRedirect(reverse("lzwrkts:suggestedwrkt", args=(user.username,)))
 
 def workout_generator(request, user_username):
@@ -186,9 +176,9 @@ def workout_generator(request, user_username):
                 return HttpResponseRedirect(reverse("lzwrkts:suggestedwrkt", args=(user.username,)))
             else:
                 #idk what else to do here
-                return HttpResponseRedirect(request, "lzwrkts/new_workout.html", {"user_username": user_username})
+                return HttpResponseRedirect(reverse("lzwrkts:newwrkt", args=(user.username,)))
     else:
-        return HttpResponseRedirect(request, "lzwrkts/new_workout.html", {"user_username": user_username})
+        return HttpResponseRedirect(reverse("lzwrkts:newwrkt", args=(user.username,)))
 
 def search_exercises(request, user_username):
     user = get_object_or_404(User, pk=user_username)
@@ -404,7 +394,7 @@ def delete_workout(request, user_username, workout_pk):
         user_workout = get_object_or_404(UserWorkouts, pk=workout_pk)
         user_workout.delete()
 
-        messages.success(request, "Sucess! Your workout has been deleted!")
+        messages.success(request, "Success! Your workout has been deleted!")
 
         return HttpResponseRedirect(reverse("lzwrkts:home", args=(user_username,)))
     else:

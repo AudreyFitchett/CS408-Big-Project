@@ -1,3 +1,4 @@
+<div role="main">
 {% include "lzwrkts/header.html" %}
 
 {% url 'lzwrkts:search' user_username as search_url %}
@@ -38,4 +39,5 @@
 {% empty %}
     <p class="text-center text-muted my-5">No exercises found.</p>
 {% endfor %}
+</div>
 {% include "lzwrkts/footer.html" %}

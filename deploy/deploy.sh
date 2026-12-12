@@ -5,10 +5,10 @@
 #
 # Run it from the project root on your own machine (macOS or Linux):
 #
-#   ./deploy/deploy.sh -h 54.12.34.56 -i ~/keys/webdev.pem
+#   ./deploy/deploy.sh -h 16.144.222.73 -i ~/keys/webdev.pem
 #
 # What it does:
-#   1. rsync the source to /opt/todo-app on the server (node_modules, .git and
+#   1. rsync the source to /opt/lazygirl on the server (.git and
 #      your local data file are left behind).
 #   2. Install production dependencies there.
 #   3. Restart the systemd service.
@@ -52,8 +52,6 @@ done
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PROJECT_DIR"
 
-# [ -f manage.py ] || { echo "ERROR: no manage.py found in $PROJECT_DIR" >&2; exit 1; }
-
 # Build the ssh options once and reuse them for both ssh and rsync.
 SSH_OPTS=(-o StrictHostKeyChecking=accept-new)
 if [ -n "$SSH_KEY" ]; then
@@ -86,16 +84,7 @@ sudo rsync -az --delete \
 echo "==> Installing dependencies and restarting the service"
 
 # Use the virtual environment's pip to install requirements
-# ssh "${SSH_OPTS[@]}" "$TARGET" "
-#     cd ${REMOTE_DIR}
-    
-#     # Use the virtual environment's pip to install requirements
-#     [ -d venv ] || sudo python3 -m venv venv
-#     sudo ./venv/bin/pip install --upgrade pip
-#     sudo ./venv/bin/pip install -r requirements.txt
-#     # Run Django maintenance tasks
-#     sudo ./venv/bin/python manage.py migrate
-# "
+
 ssh "${SSH_OPTS[@]}" "$TARGET" "
     set -e
     cd '${REMOTE_DIR}'
@@ -109,20 +98,6 @@ ssh "${SSH_OPTS[@]}" "$TARGET" "
     sleep 2
     sudo systemctl is-active --quiet ${SERVICE} && echo 'service is running'
 "
-# [ -d "${REMOTE_DIR}"/venv ] || { sudo python3 -m venv "${REMOTE_DIR}"/venv; }
-# source "${REMOTE_DIR}"/venv/bin/activate
-# sudo "${REMOTE_DIR}"/venv/bin/pip install --upgrade pip
-# sudo "${REMOTE_DIR}"/venv/bin/pip install -r requirements.txt
-
-# # Run Django maintenance tasks
-# #sudo ./venv/bin/python manage.py makemigrations lzwrkts
-# sudo "${REMOTE_DIR}"/venv/bin/python manage.py migrate
-# ./venv/bin/python manage.py collectstatic
-
-# echo "==> Updating Nginx configuration"
-# sudo cp "${REMOTE_DIR}/deploy/nginx-lazygirl.conf" /etc/nginx/conf.d/lazygirl.conf
-# sudo nginx -t
-# sudo systemctl restart nginx
 
 # Restart the systemd service
 ssh "${SSH_OPTS[@]}" "$TARGET" "sudo systemctl restart ${SERVICE}"

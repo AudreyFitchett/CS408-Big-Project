@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Start the todo app on your own machine.
+# Start the app on your own machine.
 #
 # Checks that everything the app needs is in place before starting it, so a
 # missing tool or a skipped install gives you a sentence to read instead of a
@@ -12,7 +12,7 @@
 #   ./start.sh --help       show this message
 #
 # This is for development. On a server, systemd starts the app instead --
-# see deploy/setup-ec2.sh and deploy/todo-app.service.
+# see deploy/setup-ec2.sh and deploy/lazygirl.service.
 #
 # Works on macOS and Linux.
 
@@ -22,7 +22,6 @@
 # fails and leaves you guessing about what went wrong.
 set -euo pipefail
 
-# The package.json "engines" field asks for this too. Keep the two in step.
 REQUIRED_PYTHON_VERSION=3
 
 DEV_MODE="false"
@@ -94,42 +93,20 @@ fi
 
 #okay, the internet experts say it's a good idea to use a virtual environmnet, so I'm going to try that
 
-#not sure this is going to work the way I intend but idk
 python3 -m pip --version || die "pip is not installed, but Python is. Run the command python3 -m ensurepip --upgrade"
 
-#python3 -c "import django" || die "django is not installed, but Python is. Run the command python3 -m pip install django"
-
-#[ -f manage.py ] || { echo "ERROR: no manage.py found in $PROJECT_DIR" >&2; exit 1; }
 [ -d "./venv" ] || { python3 -m venv venv; }
 
 
 # Install dependencies on the first run, and again when they change (which is
 # what happens right after a git pull).
 #
-# The marker to compare against is node_modules/.package-lock.json, which npm
-# writes at the end of every install. Comparing against the node_modules
-# directory itself does not work: npm often leaves its timestamp alone, so the
-# check would fire on every single run.
+# The marker to compare against is requirements.txt
 INSTALL_MARKER=old_requirements.txt
 REQUIREMENTS_FILE="requirements.txt"
 
 [ -f "$REQUIREMENTS_FILE" ] || die "ERROR: $REQUIREMENTS_FILE not found."
 
-# if [ ! -f requirements.txt ]; then
-#     say "Installing dependencies (this happens once, and takes a moment)"
-#     i=0
-#     while IFS= read -r line; do
-#         ./venv/bin/pip install $line;
-#     done < requirements.txt
-        #let's give this a try. The other option is to read the file, put it into an array, and then read the array smh
-        #i=0;
-        #while IFS= read -r line; do
-        #    pydep[i]+="Item_$line"
-        #     i++;
-        # done <<< "$(cat requirements.txt)"
-        # for item in "${pydep[@]}"; 
-        #     do echo "$item"; 
-        # done
 if [ ! -f "$INSTALL_MARKER" ] || [ requirements.txt -nt "$INSTALL_MARKER" ]; then
     say "Dependencies changed since your last install, updating them"
     cp requirements.txt old_requirements.txt
@@ -146,7 +123,7 @@ fi
 
 # --- start ------------------------------------------------------------------
 
-# PORT is read by server/server.js. Exporting it here is the same mechanism
+# PORT is read by gunicorn. Exporting it here is the same mechanism
 # systemd uses on the EC2 server, just with a different value.
 if [ -n "$PORT_OVERRIDE" ]; then
     export PORT="$PORT_OVERRIDE"
@@ -157,8 +134,7 @@ say "Starting on http://localhost:${PORT_IN_USE} -- press Ctrl+C to stop"
 
 if [ "$DEV_MODE" = "true" ]; then
     say "Dev mode: Django runserver automatically restarts when you save a file"
-    # exec replaces this shell with node, so Ctrl+C reaches node directly
-    # instead of killing this wrapper and orphaning the server.
+    
     exec python manage.py runserver "${PORT_IN_USE}"
 
 else   

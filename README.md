@@ -32,6 +32,11 @@ python3 -m pytest
 The deploy/ folder has everything needed to run this on a standard Amazon Linux 2023 or Ubuntu EC2 instance.
 This project used an Ubuntu EC2 instance.
 
+Once an instance is created, make a key pair and save the .pem file somewhere safe and make sure it's private. To do that, you can use the command: 
+```
+chmod 400 ~/keys/webdev.pem
+```
+
 ### Configure the server
 The following commands only need to be done once:
 ```
@@ -46,3 +51,9 @@ This command can be done every time you change something. From the project folde
 ./deploy/deploy.sh -h <PUBLIC-IP> -i ~/keys/webdev.pem
 ```
 It runs the tests, copies the source with rsync, installs production dependencies on the server, restarts the service, and checks /api/health.
+
+## Automated tests
+The automated tests run every time the app is deployed, but you can also run it using the following command:
+```
+python3 -m pytest
+```

@@ -1,8 +1,8 @@
 {% include "lzwrkts/header.html" %}
 
 <div role="main">
-    <div>
-    <form action="{% url 'lzwrkts:history' user_username %}" method="post">
+    <div class="sticky-top sticky-md-top z-3">
+    <form action="{% url 'lzwrkts:history' user_username %}" method="post" class="mb-0">
         {% csrf_token %}
         <div class="card" style="transform: rotate(0);">
         <div class="card-body bg-main-white">
